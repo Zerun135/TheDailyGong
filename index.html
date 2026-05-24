@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Gong · 每日一锣</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a1008;
+      --paper: #f5eedc;
+      --paper-dark: #e8dfc8;
+      --paper-mid: #ede4ce;
+      --red: #8b1a1a;
+      --gold: #a07830;
+      --rule: #2a1a0a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #2a1a0a;
+      font-family: 'IM Fell English', Georgia, serif;
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── MASTHEAD ── */
+    .site-masthead {
+      background: var(--paper);
+      border-bottom: 4px double var(--rule);
+      text-align: center;
+      padding: 18px 20px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+    }
+
+    .site-masthead .chinese-flanks {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+
+    .site-masthead .chinese-left,
+    .site-masthead .chinese-right {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      font-size: clamp(14px, 2.5vw, 22px);
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      opacity: 0.75;
+    }
+
+    .masthead-title {
+      font-family: 'UnifrakturMaguntia', cursive;
+      font-size: clamp(28px, 5vw, 52px);
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .masthead-sub {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(10px, 1.5vw, 14px);
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    /* ── NAV ── */
+    .page-nav {
+      background: var(--ink);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .page-nav::-webkit-scrollbar { display: none; }
+
+    .page-nav button {
+      background: none;
+      border: none;
+      color: var(--paper-dark);
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(11px, 1.5vw, 14px);
+      padding: 10px 18px;
+      cursor: pointer;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .page-nav button:last-child { border-right: none; }
+    .page-nav button:hover { background: var(--red); color: var(--paper); }
+    .page-nav button.active { background: var(--gold); color: var(--ink); font-weight: bold; }
+
+    /* ── CONTENT AREA ── */
+    .content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    /* ── PAGE VIEWER ── */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .page-view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-frame {
+      background: var(--paper);
+      border: 1px solid #b8a888;
+      box-shadow:
+        0 2px 0 #c4a96a,
+        0 6px 30px rgba(0,0,0,0.5),
+        inset 0 0 60px rgba(0,0,0,0.04);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Aged paper texture via pseudo-element */
+    .page-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.5;
+    }
+
+    .page-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── PAGE LABELS ── */
+    .page-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .page-label .pg-num {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--paper-dark);
+      opacity: 0.7;
+    }
+    .page-label .pg-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(245,238,220,0.2), transparent);
+    }
+
+    /* ── PAGE THUMBNAILS STRIP ── */
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      margin-top: 28px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) transparent;
+    }
+
+    .thumb-strip::-webkit-scrollbar { height: 4px; }
+    .thumb-strip::-webkit-scrollbar-track { background: transparent; }
+    .thumb-strip::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    .thumb {
+      flex: 0 0 auto;
+      width: 120px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      border-radius: 2px;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .thumb:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+    }
+    .thumb.active {
+      border-color: var(--red);
+    }
+    .thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .thumb-label {
+      background: var(--ink);
+      color: var(--paper-dark);
+      font-family: 'IM Fell English', serif;
+      font-size: 10px;
+      text-align: center;
+      padding: 3px 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── DECORATIVE RULE ── */
+    .ornate-rule {
+      text-align: center;
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: 0.3em;
+      margin: 8px 0;
+      opacity: 0.7;
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      text-align: center;
+      padding: 20px;
+      color: rgba(245,238,220,0.3);
+      font-family: 'IM Fell English', serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ZOOM CONTROLS ── */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .controls span {
+      font-family: 'IM Fell English', serif;
+      font-size: 11px;
+      color: var(--paper-dark);
+      opacity: 0.6;
+      letter-spacing: 0.1em;
+    }
+    .zoom-btn {
+      background: var(--paper-mid);
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      width: 28px; height: 28px;
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      transition: background 0.15s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .zoom-btn:hover { background: var(--gold); color: var(--paper); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .content { padding: 16px 10px 40px; }
+      .thumb { width: 80px; }
+      .page-nav button { padding: 8px 12px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="site-masthead">
+    <div class="chinese-flanks">
+      <span class="chinese-left">梅昱辰</span>
+      <h1 class="masthead-title">The Daily Gong</h1>
+      <span class="chinese-right">束则润</span>
+    </div>
+    <div class="masthead-sub">每日一锣 &nbsp;·&nbsp; Vol. I &nbsp;·&nbsp; New York Chinatown Edition</div>
+  </header>
+
+  <!-- PAGE NAV -->
+  <nav class="page-nav">
+    <button class="active" onclick="showPage(0, this)">Front Page</button>
+    <button onclick="showPage(1, this)">Pg. 2 · Shanghai 1905</button>
+    <button onclick="showPage(2, this)">Pg. 3 · Banned Journal</button>
+    <button onclick="showPage(3, this)">Pg. 4 · Red Army</button>
+    <button onclick="showPage(4, this)">Pg. 5 · May Fourth</button>
+    <button onclick="showPage(5, this)">Pg. 6 · Fun Page</button>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- Controls -->
+    <div class="controls">
+      <span>ZOOM</span>
+      <button class="zoom-btn" onclick="zoom(-0.15)" title="Zoom out">−</button>
+      <button class="zoom-btn" onclick="zoom(0.15)" title="Zoom in">+</button>
+      <button class="zoom-btn" onclick="resetZoom()" title="Reset" style="font-size:11px;width:auto;padding:0 8px;letter-spacing:0.05em;">FIT</button>
+    </div>
+
+    <!-- Page 1 -->
+    <div class="page-view active" id="page-0">
+      <div class="page-label">
+        <span class="pg-num">Front Page · 一版</span>
+        <div class="pg-rule"></div>
+      </div>
+      <div class="page-frame" id="frame-0">
+        <img src="1.png" alt="The Daily Gong — Front Page" />
+      </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page-view" id="page-1">
+      <div class="page-label">
+        <span class="pg-num">Page 2 · 二版 · Shanghai's Newspaper Growth</span>
+        <div class="pg-rule"></div>
+      </div>
+      <div class="page-frame" id="frame-1">
+        <img src="2.png" alt="The Daily Gong — Page 2" />
+      </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page-view" id="page-2">
+      <div class="page-label">
+        <span class="pg-num">Page 3 · 三版 · Banned Journal & Reform Ideas</span>
+        <div class="pg-rule"></div>
+      </div>
+      <div class="page-frame" id="frame-2">
+        <img src="3.png" alt="The Daily Gong — Page 3" />
+      </div>
+    </div>
+
+    <!-- Page 4 -->
+    <div class="page-view" id="page-3">
+      <div class="page-label">
+        <span class="pg-num">Page 4 · 四版 · Red Army Newspaper & Communist Press</span>
+        <div class="pg-rule"></div>
+      </div>
+      <div class="page-frame" id="frame-3">
+        <img src="4.png" alt="The Daily Gong — Page 4" />
+      </div>
+    </div>
+
+    <!-- Page 5 -->
+    <div class="page-view" id="page-4">
+      <div class="page-label">
+        <span class="pg-num">Page 5 · 五版 · May Fourth Movement & Student Newspapers</span>
+        <div class="pg-rule"></div>
+      </div>
+      <div class="page-frame" id="frame-4">
+        <img src="5.png" alt="The Daily Gong — Page 5" />
+      </div>
+    </div>
+
+    <!-- Page 6 -->
+    <div class="page-view" id="page-5">
+      <div class="page-label">
+        <span class="pg-num">Page 6 · 六版 · Fun Page & 中国 Themed Crossword</span>
+        <div class="pg-rule"></div>
+      </div>
+      <div class="page-frame" id="frame-5">
+        <img src="6.png" alt="The Daily Gong — Page 6" />
+      </div>
+    </div>
+
+    <!-- Ornate divider -->
+    <div class="ornate-rule">— ✦ —</div>
+
+    <!-- Thumbnail strip -->
+    <div class="thumb-strip" id="thumbStrip">
+      <div class="thumb active" onclick="showPage(0)" data-idx="0">
+        <img src="1.png" alt="Front Page" />
+        <div class="thumb-label">Front Page</div>
+      </div>
+      <div class="thumb" onclick="showPage(1)" data-idx="1">
+        <img src="2.png" alt="Page 2" />
+        <div class="thumb-label">Page 2</div>
+      </div>
+      <div class="thumb" onclick="showPage(2)" data-idx="2">
+        <img src="3.png" alt="Page 3" />
+        <div class="thumb-label">Page 3</div>
+      </div>
+      <div class="thumb" onclick="showPage(3)" data-idx="3">
+        <img src="4.png" alt="Page 4" />
+        <div class="thumb-label">Page 4</div>
+      </div>
+      <div class="thumb" onclick="showPage(4)" data-idx="4">
+        <img src="5.png" alt="Page 5" />
+        <div class="thumb-label">Page 5</div>
+      </div>
+      <div class="thumb" onclick="showPage(5)" data-idx="5">
+        <img src="6.png" alt="Page 6" />
+        <div class="thumb-label">Fun Page</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    梅昱辰 &amp; 束则润 &nbsp;·&nbsp; The Daily Gong &nbsp;·&nbsp; 每日一锣 &nbsp;·&nbsp; New York Chinatown
+  </footer>
+
+  <script>
+    let currentPage = 0;
+    let zoomLevel = 1;
+
+    function showPage(idx, btn) {
+      // Hide all
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.page-nav button').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.thumb').forEach(el => el.classList.remove('active'));
+
+      // Show target
+      document.getElementById('page-' + idx).classList.add('active');
+      document.querySelectorAll('.thumb')[idx].classList.add('active');
+
+      // Activate nav button
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        document.querySelectorAll('.page-nav button')[idx].classList.add('active');
+      }
+
+      currentPage = idx;
+      applyZoom();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function zoom(delta) {
+      zoomLevel = Math.max(0.5, Math.min(3, zoomLevel + delta));
+      applyZoom();
+    }
+
+    function resetZoom() {
+      zoomLevel = 1;
+      applyZoom();
+    }
+
+    function applyZoom() {
+      const frame = document.getElementById('frame-' + currentPage);
+      if (frame) {
+        frame.style.transform = `scale(${zoomLevel})`;
+        frame.style.transformOrigin = 'top center';
+        frame.style.marginBottom = zoomLevel > 1 
+          ? `${(zoomLevel - 1) * frame.offsetHeight}px` 
+          : '0';
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && currentPage < 5) showPage(currentPage + 1);
+      if (e.key === 'ArrowLeft' && currentPage > 0) showPage(currentPage - 1);
+    });
+  </script>
+</body>
+</html>
